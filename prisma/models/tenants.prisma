@@ -1,0 +1,28 @@
+model Tenant {
+    id          String @id @default(cuid()) // Primary key (non-predictable ID)
+    tenant_name String // Company name
+
+    // Contact details (optional)
+    email        String?
+    phone_number String
+    address      String?
+
+    // Accounting configuration
+    gst_number String? // GST (India)
+    currency   String  @default("INR") // Default currency
+    timezone   String  @default("Asia/Kolkata")
+
+    // SaaS subscription
+    plan      String  @default("free") // free / pro / premium
+    is_active Boolean @default(true)
+
+    // Branding
+    logo_url String?
+
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime? // Soft delete
+
+    // Relations
+    users Users[]
+}

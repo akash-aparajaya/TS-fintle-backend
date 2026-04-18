@@ -1,0 +1,27 @@
+model Users {
+  id                    String    @id @default(cuid()) // Primary key
+  name                  String // User name
+  email                 String    @unique // Login email
+  is_email_verified     Boolean?  @default(false) // Email verification status
+  phone_number          String? // Optional phone number
+  is_phone_verified     Boolean?  @default(false) // Phone verification status
+  password              String // Hashed password
+  role                  String    @default("staff") // admin / staff
+  otpCode               String? // OTP code for verification
+  otpExpiresAt          DateTime? // OTP expiration time
+  lastLoginAt           DateTime? // Last login timestamp
+  refreshTokenHash      String? // Hashed refresh token
+  refreshTokenExpiresAt DateTime? // Refresh token expiration time
+  is_deleted            Boolean?  @default(false) // Active status for soft delete
+  deleted_at            DateTime? // Soft delete timestamp
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @updatedAt
+
+  // Multi-tenant relation
+  tenantId String // FK → Tenant
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  // Relations
+
+  @@index([tenantId]) // Fast tenant queries
+}

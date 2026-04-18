@@ -1,0 +1,23 @@
+import { Request, Response, NextFunction } from "express";
+import { verifyAccessToken } from "../utils/token";
+
+export const authenticate = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader)
+    return res.status(401).json({ message: "No token provided" });
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = verifyAccessToken(token);
+    (req as any).user = decoded;
+    next();
+  } catch {
+    res.status(403).json({ message: "Invalid token" });
+  }
+};
